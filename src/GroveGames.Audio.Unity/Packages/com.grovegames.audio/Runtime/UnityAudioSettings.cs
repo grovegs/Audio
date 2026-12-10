@@ -1,7 +1,9 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace GroveGames.Audio.Unity
 {
+    [NoAutoStaticsCleanup]
     public sealed class UnityAudioSettings : ScriptableObject, IAudioSettings
     {
         public const string ConfigName = "com.grovegames.audio.settings";
