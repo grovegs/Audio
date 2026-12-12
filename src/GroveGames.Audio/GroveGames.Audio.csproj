@@ -26,6 +26,6 @@
   <ItemGroup>
     <PackageReference Include="GroveGames.Mathematics" Version="0.1.0" />
     <PackageReference Include="GroveGames.Scheduling" Version="0.1.1" />
-    <PackageReference Include="GroveGames.Tween" Version="0.1.1" />
+    <PackageReference Include="GroveGames.Tween" Version="0.6.0" />
   </ItemGroup>
 </Project>
