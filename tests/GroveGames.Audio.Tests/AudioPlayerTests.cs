@@ -147,7 +147,7 @@ public sealed class AudioPlayerTests
         for (var i = 0; i < steps; i++)
         {
             _scheduler.Update(Step, Step, Step);
-            _tweener.Update(Step, Step, Step);
+            _tweener.Update(Step, Step);
         }
     }
 
@@ -582,7 +582,7 @@ public sealed class AudioPlayerTests
         for (var i = 0; i < steps; i++)
         {
             scheduler.Update(Step, Step, Step);
-            tweener.Update(Step, Step, Step);
+            tweener.Update(Step, Step);
         }
     }
 }

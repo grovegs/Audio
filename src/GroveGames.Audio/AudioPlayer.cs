@@ -220,7 +220,7 @@ public sealed class AudioPlayer<TClip> : IAudioPlayer<TClip>, IDisposable where 
         }
 
         _musicFade = _tweener.Create(_output.MusicVolume, 0f, _musicFadeDuration)
-            .WithTimeMode(TimeMode.Unscaled)
+            .WithUnscaledTime()
             .WithCompletionCallback(_startMusic)
             .Bind(_output, static (volume, output) => output.SetMusicVolume(volume));
     }
@@ -237,7 +237,7 @@ public sealed class AudioPlayer<TClip> : IAudioPlayer<TClip>, IDisposable where 
         _output.SetMusicVolume(0f);
         _output.PlayMusic(_musicClip, _musicLoop);
         _musicFade = _tweener.Create(0f, 1f, _musicFadeDuration)
-            .WithTimeMode(TimeMode.Unscaled)
+            .WithUnscaledTime()
             .Bind(this, static (progress, player) => player._output.SetMusicVolume(progress * player._musicVolume));
 
         if (_musicLoop)
