@@ -3,7 +3,8 @@
     "rootNamespace": "GroveGames.Audio.Unity",
     "references": [
         "GUID:72beac2c213546f8a245de4a918296d3",
-        "GUID:680da9f8e63646ddb3c20c2f4045387d"
+        "GUID:680da9f8e63646ddb3c20c2f4045387d",
+        "GroveGames.Audio.Unity.Mathematics"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -19,6 +20,11 @@
             "name": "com.grovegames.dependencyinjection",
             "expression": "0.6.0",
             "define": "GROVEGAMES_DEPENDENCYINJECTION"
+        },
+        {
+            "name": "com.grovegames.mathematics",
+            "expression": "0.9.0",
+            "define": "GROVEGAMES_MATHEMATICS"
         }
     ],
     "noEngineReferences": false

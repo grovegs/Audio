@@ -18,7 +18,6 @@
     "url": "https://github.com/grovegs"
   },
   "dependencies": {
-    "com.grovegames.mathematics": "0.9.0",
     "com.grovegames.scheduling": "0.5.0",
     "com.grovegames.tween": "0.6.0"
   }

@@ -1,0 +1,25 @@
+{
+    "name": "GroveGames.Audio.Unity.Mathematics",
+    "rootNamespace": "GroveGames.Audio.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "GroveGames.Audio.dll",
+        "GroveGames.Mathematics.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "GROVEGAMES_MATHEMATICS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.grovegames.mathematics",
+            "expression": "0.9.0",
+            "define": "GROVEGAMES_MATHEMATICS"
+        }
+    ],
+    "noEngineReferences": false
+}

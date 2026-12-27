@@ -12,6 +12,11 @@ namespace GroveGames.Audio.Unity
             builder.AddSingleton<IAudioOutput<AudioClip>>(resolver => CreateOutput(resolver, settings));
             builder.AddSingleton(settings);
             builder.AddSingleton<IAudioSettings>(settings);
+#if GROVEGAMES_MATHEMATICS
+            builder.AddSingleton<IAudioRandom, MathematicsAudioRandom>();
+#else
+            builder.AddSingleton<IAudioRandom>(_ => new AudioRandom());
+#endif
             builder.AddSingleton<IAudioPlayer<AudioClip>, UnityAudioPlayer>();
             return builder.AddSingleton(resolver => new AudioListenerActivation(CreateListener(resolver, settings)));
         }

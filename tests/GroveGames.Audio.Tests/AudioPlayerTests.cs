@@ -1,5 +1,4 @@
-﻿using GroveGames.Mathematics;
-using GroveGames.Scheduling;
+﻿using GroveGames.Scheduling;
 using GroveGames.Tween;
 
 namespace GroveGames.Audio.Tests;
@@ -10,6 +9,26 @@ public sealed class AudioPlayerTests
     private const float ClipDuration = 10f;
     private const float Step = 0.1f;
     private const int SfxCapacity = 64;
+
+    private sealed class FakeAudioRandom : IAudioRandom
+    {
+        private readonly Queue<int> _values;
+        private readonly List<int> _counts;
+
+        public IReadOnlyList<int> Counts => _counts;
+
+        public FakeAudioRandom(params int[] values)
+        {
+            _values = new Queue<int>(values);
+            _counts = [];
+        }
+
+        public int Next(int count)
+        {
+            _counts.Add(count);
+            return _values.Dequeue();
+        }
+    }
 
     private sealed class FakeClip
     {
@@ -137,7 +156,7 @@ public sealed class AudioPlayerTests
         _output = new FakeAudioOutput();
         _scheduler = new Scheduler();
         _tweener = new Tweener(static exception => throw exception);
-        _player = new AudioPlayer<FakeClip>(_output, new AudioSettings(FadeDuration), _scheduler, _tweener, new RandomNumberGenerator(1));
+        _player = new AudioPlayer<FakeClip>(_output, new AudioSettings(FadeDuration), _scheduler, _tweener, new AudioRandom(1));
     }
 
     private void Advance(float seconds)
@@ -154,13 +173,13 @@ public sealed class AudioPlayerTests
     [Fact]
     public void Constructor_NullOutput_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new AudioPlayer<FakeClip>(null!, new AudioSettings(FadeDuration), _scheduler, _tweener, new RandomNumberGenerator(1)));
+        Assert.Throws<ArgumentNullException>(() => new AudioPlayer<FakeClip>(null!, new AudioSettings(FadeDuration), _scheduler, _tweener, new AudioRandom(1)));
     }
 
     [Fact]
     public void Constructor_NullSettings_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new AudioPlayer<FakeClip>(_output, null!, _scheduler, _tweener, new RandomNumberGenerator(1)));
+        Assert.Throws<ArgumentNullException>(() => new AudioPlayer<FakeClip>(_output, null!, _scheduler, _tweener, new AudioRandom(1)));
     }
 
     [Fact]
@@ -526,6 +545,29 @@ public sealed class AudioPlayerTests
     }
 
     [Fact]
+    public void Constructor_NullRandom_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() => new AudioPlayer<FakeClip>(_output, new AudioSettings(FadeDuration), _scheduler, _tweener, null!));
+    }
+
+    [Fact]
+    public void NextMusic_CustomRandom_PicksTheClipItReturns()
+    {
+        var random = new FakeAudioRandom(2, 0);
+        var player = new AudioPlayer<FakeClip>(_output, new AudioSettings(FadeDuration), _scheduler, _tweener, random);
+        var playlist = new FakePlaylist(new FakeClip(ClipDuration), new FakeClip(ClipDuration), new FakeClip(ClipDuration));
+
+        player.PlayMusic(playlist);
+        var first = _output.Music;
+        player.NextMusic();
+        Advance(FadeDuration + Step);
+
+        Assert.Same(playlist.Clips[2], first);
+        Assert.Same(playlist.Clips[0], _output.Music);
+        Assert.Equal([3, 2], random.Counts);
+    }
+
+    [Fact]
     public void NextMusic_PlaylistShiftedUnderTheCurrentClip_NeverRepeatsIt()
     {
         var repeats = 0;
@@ -535,7 +577,7 @@ public sealed class AudioPlayerTests
             var output = new FakeAudioOutput();
             var scheduler = new Scheduler();
             var tweener = new Tweener(static exception => throw exception);
-            var player = new AudioPlayer<FakeClip>(output, new AudioSettings(FadeDuration), scheduler, tweener, new RandomNumberGenerator((uint)trial + 1u));
+            var player = new AudioPlayer<FakeClip>(output, new AudioSettings(FadeDuration), scheduler, tweener, new AudioRandom(trial));
             var playlist = new FakePlaylist(new FakeClip(ClipDuration), new FakeClip(ClipDuration), new FakeClip(ClipDuration), new FakeClip(ClipDuration));
             player.PlayMusic(playlist);
             Advance(scheduler, tweener, FadeDuration + Step);
