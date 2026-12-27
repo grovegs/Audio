@@ -1,11 +1,11 @@
 # GroveGames.Audio
 
+Music and sound effects in C# for Unity and .NET, with playlists and fades.
+
 [![Build Status](https://github.com/grovegs/Audio/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Audio/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Audio/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Audio/actions/workflows/checks.yml)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.Audio)](https://www.nuget.org/packages/GroveGames.Audio)
 [![Latest Release](https://img.shields.io/github/v/release/grovegs/Audio)](https://github.com/grovegs/Audio/releases/latest)
-
-Music and sound effect playback with playlists and fades for .NET and Unity
 
 ## Features
 
@@ -52,20 +52,20 @@ player.SetSfxVolume(0f);
 ### Installation
 
 1. Install the core package via [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity):
-   - Open Window > NuGet > Manage NuGet Packages
-   - Search for `GroveGames.Audio` and install
+    - Open Window > NuGet > Manage NuGet Packages
+    - Search for `GroveGames.Audio` and install
 
 2. Add the Unity package via Git URL:
-   - Open Package Manager (Window > Package Manager)
-   - Click "+" > "Add package from git URL"
-   - Enter: `https://github.com/grovegs/Audio.git?path=src/GroveGames.Audio.Unity/Packages/com.grovegames.audio`
+    - Open Package Manager (Window > Package Manager)
+    - Click "+" > "Add package from git URL"
+    - Enter: `https://github.com/grovegs/Audio.git?path=src/GroveGames.Audio.Unity/Packages/com.grovegames.audio`
 
 3. Create a `csc.rsp` file in your `Assets/` directory with the following content to enable C# 10 features:
 
-   ```text
-   -langversion:10
-   -nullable:enable
-   ```
+    ```text
+    -langversion:10
+    -nullable:enable
+    ```
 
 ### Usage
 

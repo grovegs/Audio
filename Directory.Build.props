@@ -26,8 +26,8 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Music and sound effect playback with playlists and fades</Description>
-    <PackageTags>audio;music;sound;playlist</PackageTags>
+    <Description>Music and sound effects in C# for Unity and .NET, with playlists and fades.</Description>
+    <PackageTags>audio;music;sound-effects;unity;gamedev</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
