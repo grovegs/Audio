@@ -1,5 +1,4 @@
 using System;
-using GroveGames.Mathematics;
 using GroveGames.Scheduling;
 using GroveGames.Tween;
 using UnityEngine;
@@ -13,7 +12,7 @@ namespace GroveGames.Audio.Unity
         public float MusicVolume => _player.MusicVolume;
         public float SfxVolume => _player.SfxVolume;
 
-        public UnityAudioPlayer(IAudioOutput<AudioClip> output, IAudioSettings settings, IScheduler scheduler, ITweener tweener, IRandomNumberGenerator random)
+        public UnityAudioPlayer(IAudioOutput<AudioClip> output, IAudioSettings settings, IScheduler scheduler, ITweener tweener, IAudioRandom random)
         {
             _player = new AudioPlayer<AudioClip>(output, settings, scheduler, tweener, random);
         }

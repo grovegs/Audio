@@ -1,5 +1,4 @@
-﻿using GroveGames.Mathematics;
-using GroveGames.Scheduling;
+﻿using GroveGames.Scheduling;
 using GroveGames.Tween;
 
 namespace GroveGames.Audio;
@@ -11,7 +10,7 @@ public sealed class AudioPlayer<TClip> : IAudioPlayer<TClip>, IDisposable where 
 
     private readonly IScheduler _scheduler;
     private readonly ITweener _tweener;
-    private readonly IRandomNumberGenerator _random;
+    private readonly IAudioRandom _random;
     private readonly float _musicFadeDuration;
     private readonly IAudioOutput<TClip> _output;
     private readonly Action _nextMusic;
@@ -28,7 +27,7 @@ public sealed class AudioPlayer<TClip> : IAudioPlayer<TClip>, IDisposable where 
     public float MusicVolume => _musicVolume;
     public float SfxVolume => _sfxVolume;
 
-    public AudioPlayer(IAudioOutput<TClip> output, IAudioSettings settings, IScheduler scheduler, ITweener tweener, IRandomNumberGenerator random)
+    public AudioPlayer(IAudioOutput<TClip> output, IAudioSettings settings, IScheduler scheduler, ITweener tweener, IAudioRandom random)
     {
         ArgumentNullException.ThrowIfNull(output);
         ArgumentNullException.ThrowIfNull(settings);
@@ -86,7 +85,7 @@ public sealed class AudioPlayer<TClip> : IAudioPlayer<TClip>, IDisposable where 
 
         StopPlaylist();
         _playlist = playlist;
-        _playlistIndex = _random.NextInt(clips.Count - 1);
+        _playlistIndex = _random.Next(clips.Count);
         PlayPlaylistClip(clips);
     }
 
@@ -113,11 +112,11 @@ public sealed class AudioPlayer<TClip> : IAudioPlayer<TClip>, IDisposable where 
         }
         else if (current < 0)
         {
-            _playlistIndex = _random.NextInt(clips.Count - 1);
+            _playlistIndex = _random.Next(clips.Count);
         }
         else
         {
-            var candidate = _random.NextInt(clips.Count - 2);
+            var candidate = _random.Next(clips.Count - 1);
             _playlistIndex = candidate >= current ? candidate + 1 : candidate;
         }
 
