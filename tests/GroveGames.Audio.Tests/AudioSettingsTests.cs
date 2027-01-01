@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Audio.Tests;
+namespace GroveGames.Audio.Tests;
 
 public sealed class AudioSettingsTests
 {
