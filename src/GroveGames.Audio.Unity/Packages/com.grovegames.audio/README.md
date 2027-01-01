@@ -157,10 +157,10 @@ The package ships an agent skill, `grovegames-audio`, with the rules for game co
 Building needs the .NET 10 SDK.
 
 ```bash
-dotnet build                        # Build all projects
-dotnet format                       # Format code
-dotnet test                         # Run tests
-dotnet pack -c Release              # Create NuGet packages
+dotnet build           # Build all projects
+dotnet format          # Format code
+dotnet test            # Run tests
+dotnet pack -c Release # Create NuGet packages
 ```
 
 - `src/GroveGames.Audio/` - Core .NET library (`net10.0`, `netstandard2.1`)

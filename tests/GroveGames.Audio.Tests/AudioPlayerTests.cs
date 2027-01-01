@@ -1,4 +1,4 @@
-﻿using GroveGames.Scheduling;
+using GroveGames.Scheduling;
 using GroveGames.Tween;
 
 namespace GroveGames.Audio.Tests;

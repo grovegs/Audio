@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Audio;
+namespace GroveGames.Audio;
 
 public sealed class AudioSettings : IAudioSettings
 {
