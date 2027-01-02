@@ -2,7 +2,7 @@
   "name": "com.grovegames.audio",
   "version": "0.6.0",
   "displayName": "GroveGames.Audio",
-  "description": "Play music and sound effects with one call, with playlists, fades and separate volumes. C# for Unity, with an engine-free .NET core.",
+  "description": "Play music and sound effects with one call, with playlists, fades and separate volumes. C# for Unity.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Audio",
   "changelogUrl": "https://github.com/grovegs/Audio/releases",
