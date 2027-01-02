@@ -2,7 +2,7 @@
   "name": "com.grovegames.audio",
   "version": "0.6.0",
   "displayName": "GroveGames.Audio",
-  "description": "Music and sound effect playback with playlists and fades",
+  "description": "Music and sound effects in C# for Unity and .NET, with playlists and fades.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Audio",
   "changelogUrl": "https://github.com/grovegs/Audio/releases",
