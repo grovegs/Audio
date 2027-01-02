@@ -1,6 +1,6 @@
 # GroveGames.Audio
 
-Music and sound effects in C# for Unity and .NET, with playlists and fades. Use it when game code should play a clip with one call and leave fading, shuffling and volume to the player.
+Play music and sound effects with one call, with playlists, fades and separate volumes. C# for Unity and .NET. Game code asks for a clip, and the player takes care of fading, shuffling and volume.
 
 [![Build Status](https://github.com/grovegs/Audio/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Audio/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Audio/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Audio/actions/workflows/checks.yml)
